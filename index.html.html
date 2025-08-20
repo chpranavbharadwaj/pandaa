@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lovely Drag Papers ✨</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zeyada&display=swap">
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-image: url("https://i.postimg.cc/fWgSQ3RR/heather-green-h-Kf-Kmfv-PY44-unsplash.jpg");
+      background-position: center center;
+      overflow: hidden;
+      margin: 0;
+      border: 12px solid rgba(255, 182, 193, 0.6);
+      box-shadow: 0 0 35px 12px rgba(255, 105, 180, 0.8) inset, 
+                  0 0 45px 18px rgba(173, 216, 230, 0.7);
+      border-radius: 25px;
+      perspective: 1200px;
+      cursor: url("https://i.postimg.cc/pT8Csq3b/heart-cursor.png"), auto;
+      transition: background-image 0.6s ease, background-color 0.6s ease;
+    }
+
+    /* Night theme */
+    body.night {
+      background-image: url("https://i.postimg.cc/v82CFLxy/pexels-pixabay-433155.jpg");
+      border: 12px solid rgba(135, 206, 250, 0.5);
+      box-shadow: 0 0 35px 12px rgba(173, 216, 230, 0.8) inset, 
+                  0 0 55px 18px rgba(255, 182, 193, 0.6);
+    }
+    body.night p { color: #000000b8; text-shadow: 0 0 6px rgba(0,0,0,0.6); }
+
+    .float-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float {
+      position: absolute;
+      opacity: 0.9;
+      text-shadow: 0 0 12px rgba(255, 120, 160, 0.6);
+      animation: waveFloat linear forwards;
+      user-select: none;
+    }
+
+    @keyframes waveFloat {
+      from { transform: translateY(100vh) translateX(0) rotate(0); opacity: 1; }
+      to   { transform: translateY(-20vh) translateX(60px) rotate(360deg); opacity: 0; }
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.6), transparent);
+      animation: rise 12s infinite ease-in;
+      opacity: 0.6;
+    }
+    @keyframes rise {
+      from { transform: translateY(100vh) scale(0.4); }
+      to   { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+
+    .paper {
+      background-image: url("https://i.postimg.cc/V6HVhxKt/sj-objio-XFWi-ZTa2-Ub0-unsplash-1.jpg");
+      background-size: 200px;
+      padding: 20px 30px;
+      border: 3px solid transparent;
+      border-image: linear-gradient(45deg, pink, skyblue, lavender, peachpuff);
+      border-image-slice: 1;
+      box-shadow: 1px 15px 20px rgba(0,0,0,0.4);
+      position: absolute;
+      z-index: 5;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease-in-out;
+      border-radius: 16px;
+      user-select: none;
+      cursor: grab;
+      transform-style: preserve-3d;
+
+      max-width: 300px;
+      max-height: 320px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .paper:hover {
+      transform: scale(1.03) rotateZ(var(--rotation));
+      box-shadow: 
+        0 0 25px rgba(255,105,180,0.8),
+        0 0 55px rgba(135,206,250,0.7),
+        4px 18px 24px rgba(0,0,0,0.6);
+    }
+
+    .paper.image { padding: 100px; }
+    .paper.image img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  user-select: none;
+  pointer-events: none;
+}
+
+
+    p {
+      font-family: 'Zeyada';
+      font-size: 30px;
+      color: rgb(0,0,100);
+      opacity: 0.85;
+      margin: 20px 0;
+      text-align: center;
+      word-wrap: break-word;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 6px;
+      width: 100%;
+    }
+
+    p::-webkit-scrollbar { width: 6px; }
+    p::-webkit-scrollbar-track {
+      background: rgba(255, 228, 240, 0.4);
+      border-radius: 6px;
+    }
+    p::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, pink, lightblue);
+      border-radius: 6px;
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: sparkleFall 0.8s linear forwards;
+      z-index: 999;
+    }
+    @keyframes sparkleFall {
+      from { transform: scale(1) translateY(0); opacity: 1; }
+      to   { transform: scale(0) translateY(40px); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: red;
+      animation: fallConfetti 1.5s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fallConfetti {
+      to { transform: translateY(200px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Settings */
+    #settingsBtn {
+      position: fixed;
+      top: 14px; right: 14px;
+      z-index: 1000;
+      background: rgba(255,182,193,0.8);
+      border: none;
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    #settingsPanel {
+      position: fixed;
+      top: 60px; right: 14px;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.6);
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      z-index: 1000;
+      display: none;
+      font-family: sans-serif;
+    }
+    #settingsPanel label {
+      display: block;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body ondragstart="return false;">
+
+  <div class="float-layer" id="float-layer"></div>
+
+  <!-- Papers -->
+   <div class="paper image"><P>"Byeeeeee re oyeeeee 🐼"</P></div>
+<div class="paper image"><p>“So… when are we meeting again to create more chaos, ride, eat, and laugh again?????????? answer me in whatapp pandaa 😝😂🛵🍦✨”
+</p></div>
+  <div class="paper image"><p>wait wait wait ..... the last but not the least one.... move to next page!!! 😁😁</p></div>
+<div class="paper image"><p>🌸 All the best for your future, Panda ✨🤞🏻
+Always keep smiling, because your smile brings so much positivity. 💙
+I’m sure you’ll become an amazing doctor one day, and I’ll always be proud of. 🩺💫
+
+Don’t care about what others say—just stay the way you are, because that’s what makes you special.
+You are always precious to your parents, and also very special to me. 🌟
+
+Take care always, Panda… true friends like you are rare. 🐼💖</p><img src="https://i.postimg.cc/Nfpd61w8/img1755621294796.jpg"></div>
+
+  <div class="paper image"><p> “And that’s the end of our meet…
+
+Every single moment spent with you made me feel so special and cherished 🫶🏻. I’m truly thankful to you for taking permission, managing everything at home, and making this meet possible.
+
+We spent very little time offline, but those moments… they are unforgettable ✨. From sada hua orange juice, ‘bahut bheed hai udhar’, chai peene chalen, long drives, to random laughter and silly talks — every little thing is a treasure in my heart 💖.
+
+This is the best friendship I’ve ever got, and I’ll always be grateful for you and these memories 🫶🏻💫.
+
+No matter how far we are, or how long we wait, this friendship and these memories will always stay close to my heart 💖✨. Thank you for being my favourite part of life 🫶🏻.”</p></div>
+
+<div class="paper image"><p>3....</p><img src="https://i.postimg.cc/sDCc2fGX/img1755630677297.jpg"></div>
+<div class="paper image"><p>2....</p><img src="https://i.postimg.cc/ZR1Lp4fw/img1755630651893.jpg"></div>
+<div class="paper image"><p>"and these are some of my pics🤭 .... clicked by Pandaa 😝"</p><img src="https://i.postimg.cc/6q2nHnvw/img1755630628311.jpg"></div>
+<div class="paper image"><p>"heheee a selfie clicked by me 😁😁😂"</p><img src="https://i.postimg.cc/GpmB7GWN/img1755630522722.jpg"></div>
+<div class="paper image"><P>"and this pic hold my tears.... 🥹"</P><img src="https://i.postimg.cc/BngLBMVH/img1755630439592.jpg"></div>
+
+<div class="paper image"><p>"Polar bear....jahan bhi ye polar bear dekhtha hu tho mujhe sirf ye wala moment yaad ata haii .. so preciuos one ✌️🩵"</p><img src="https://i.postimg.cc/mhWRvWtk/img1755620742291.jpg"></div>
+<div class="paper image"><p>"random pic but a cute one" </p><img src="https://i.postimg.cc/vBSZSKrx/img1755620801676.jpg"></div>
+<div class="paper image"><p>“We spent those hours on a hot, sunny day ☀🔥. The sun was blazing, yet every moment was full of laughter, fun, and little adventures 😄💖. I didn’t realize how fast time would fly — what felt like 5 hours vanished in just 50 minutes.
+
+And then, our final bye came 😔. Leaving you at the platform, every step away felt heavier than the last 🥺. Those moments — the laughter, the talks, the tiny memories — have become treasures I’ll carry forever 🫶🏻✨.”
+</p></div>
+  <div class="paper image"><p>“The next day, I shifted to a different city 🏙. Only the city changed… our bond stayed exactly the same 💖.
+
+And so began our usual online days — calls, chats, memes, and waiting for the next meet 🫶🏻.
+
+And… guess what? After 6 months of endless conversations, we finally met again! But this time, not in our hometown 😎. I traveled 500+ km just to spend 5 hours with you 😝… and honestly, every single kilometer was worth it ✨.”
+</p></div>
+  <div class="paper image"><p>“Alsoooo...This is honestly the cutest and most special thing I’ve ever got from you. I keep it with me everywhere I go, and whenever I look at this keychain, it feels like you’re right there with me. It’s not just a keychain—it’s like a little piece of our friendship that I carry around, and it always makes me smile 💕.”</p><img src="https://i.postimg.cc/PrBjcDBJ/Picsart-25-08-20-16-32-30-498.jpg"></div>
+
+    <div class="paper image"><p>"this is the last pic of Hubli days with you 🥺💛" </p><img src="https://i.postimg.cc/9QNg0tYt/img1755631880603.jpg"></div>
+
+      <div class="paper image"> <P>“And like that… our final meeting came 💫. It was the 10th day of Navaratri — Dussehra 🎉, and also our last meet-up. We had planned everything — time, place, full setup. And at that Dussehra function we met… but instead of talking directly, we were chatting on phone while looking at each other 😂🤭. That happiness was next level! Plus, the gola ice full of colours made it even more special 🍧✨.
+
+Before meeting you that day, I was full excited and happy… but later it turned a little emotional. Because somewhere we both knew, it’s gonna be a long gap before our next meet 😔💖. Still, just like every meeting gave us sweet memories, this one also stayed as one of the most emotional yet best memories 🫶🏻.”
+</P></div>
+  <div class="paper image"><p>“Also… also… also 🤭 we literally drove all the way to Gokul road just to drink that sada hua orange juice? 😂🤣 Juice tho total flop tha 🍊🙅‍♂… but that drive, that meet, that time together — 100% priceless 💯✨.”
+</p></div>
+  <div class="paper image"><p>“And every single meeting had one of your classic dialogues — ‘Udhar nahi, udhar bheed zyada hai… koi jaan-pehchaan wale honge re’ 😂. Honestly, this line became like the theme song of our meet-ups 🤭✨.”
+</p></div>
+  <div class="paper image"><p>"the unexpected selfiee.... 😝"</p><img src="https://i.postimg.cc/yYqS4zBs/IMG-20250225-WA0012.jpg"></div>
+  <div class="paper image"><P> “And then there’s the Zudio scene 🛍✨… totally unexpected! You met me during your results time, and with your friend —  ‘Kalpana Chawla’ 😂🚀. That meet was so random but sooo sweet 🫶🏻… like a small surprise gift wrapped in laughter 💖.”
+</P></div>
+  <div class="paper image"><p>V2....!!🤭</p><img src="https://i.postimg.cc/L8tt08Zc/IMG-20250820-003247.jpg"></div>
+  <div class="paper image"><p> “For every meet-up, we somehow managed to click at least one selfie 🤳💖 …except that one day — the legendary ‘V2 wala scene’ 😂. That day was funny + darawna at the same time 🤯🤣. No selfie, but honestly… one of the best memories to keep 🫶🏻✨</p></div>
+  <div class="paper image"><p>“During Navaratri 🎉💃 we met again… and before going home we gave that full drama line — ‘Bas, this is our LAST meet!’ 😂
+But destiny was clearly trolling us 🤭… because after that, we still ended up meeting for 6 more days — different places, different situations, and full of our usual madness ✨”</p></div>
+  <div class="paper image"><p> “As usual, I thought, ‘Okay… see you again next year’ 😂 But surprise! We met again just a few days later 💖✨ And honestly, I wasn’t ready for how happy that made me.”</p></div>
+  <div class="paper image"><p>"Barsaat ka mausam tha, hum nikle selfie lene… aur photo dekhke lag raha hai jaise ‘Dove shampoo’ ka free ad shoot ho gaya!" 🤳😆</p><img src="https://i.postimg.cc/vHPXtBf3/IMG-20250224-200836-087.jpg"></div>
+  <div class="paper image"><p>"ye wohi kulfi moment wala place hai 😂🤭"</p><img src="https://i.postimg.cc/BQDQx8rG/IMG-20250820-002320.jpg"></div>
+  <div class="paper image"><p>"Idhar jana tha… par nasheeb ne bola, ‘Aaj weekly off hai bhai, kal try karna’!!😂"</p><img src="https://i.postimg.cc/DfrMLnxM/IMG-20250820-002351.jpg"></div>
+  <div class="paper image"><p>yehi hai woh pehla jagha ,jahan chai peene gaye the .. but unfortunately chai nhi pee paye udhar 😂😂</p><img src="https://i.postimg.cc/ZqnGx2Wy/IMG-20250820-002338.jpg"></div>
+  <div class="paper image"><p>"soo finalyyyy....We met… but had no clue where to go 😂 So we just kept riding our scooties, talking and laughing. Then, out of nowhere, the rain joined us 🌧✨ Instead of stopping at a café, we just kept riding — long roads, rainy skies, and that beautiful feeling you can’t put into words 🥹💖 Oh, and yes… the legendary kulfi moment 😝 Mine kept melting faster than I could eat, but with you there, even a messy ice cream became the sweetest memory ever ❤😂”
+</p></div>
+  <div class="paper image"><p>“After countless ‘LIKH KE RAKH TU’ , we finally decided — this time pakka! We fixed the place, fixed the time… and the excitement was already running at 100% even before the day came 💖🔥</p></div>
+  <div class="paper image"><p>Between our first and second meet, we made countless memories 💕
+There were happy days, silly laughs, and yes… even a few tears and annoying moments 😅
+We shared our problems, gave each other daily updates, and never let go — every phase only made our friendship stronger than ever ✨❤</p></div>
+  <div class="paper image"><p>One tiny meet… and then life decided to test our patience with a whole year apart 🙃
+No meets, no random hangouts… just calls, texts, and waiting for the day we’d finally see each other again ✨</p></div>
+
+<div class="paper image"><p>“Yeh wahi jagah hai… jahan pehli baar 9 min 59 sec mile the… aur bas us din se free trial dosti full version mein upgrade ho gayi!”</p><img src="https://i.postimg.cc/g0Rb9Lq2/Picsart-25-08-20-13-51-54-068.jpg">
+</div>
+<div class="paper image"><p>Our first meet place! 🏞 After weeks of talking, we finally saw each other… for 9 mins and 59 seconds 😂 Totally worth it 😌!
+</p></div>
+<div class="paper image"><p>Humari memories toh encyclopedia ban jaayengi, but yahan sirf meet-up edition le aaya hoon. 🤭
+Har meet-up ek comedy movie jaisa hota hai—entry normal, exit hamesha “kya hi tha ye?” vibes. 🤣
+In short, har meet-up = full masti, full drama, full entertainment, entertainment, entertainment! 🎬✨</p></div>
+<div class="paper image"><p> From awkward hellos… to my favourite ‘shut ups’ 💖😂
+⿤ Let’s rewind to all the tiny memories between our hellos and ‘shut ups’ ✨😂
+</p> </div>
+<div class="paper image"><p>Oyee Panda...Welcome to my favourite part of life 💓 </p> </div>
+<div class="paper image"><p>Drag the papers to move....</p></div>
+
+  
+
+          
+
+  <!-- Music -->
+  
+  <!-- Settings -->
+  <button id="settingsBtn">⚙</button>
+  <div id="settingsPanel">
+
+    <label><input type="checkbox" id="toggleFloat" checked> Floating Emojis</label>
+    <label><input type="checkbox" id="toggleSparkle" checked> Sparkles</label>
+    <label><input type="checkbox" id="toggleHearts"> Heart Trails</label>
+    <label><input type="checkbox" id="toggleTheme"> Night Mode</label>
+  </div>
+
+<script>
+const floatLayer=document.getElementById('float-layer');
+const emojis=['🐼','💖','🌸','✨','🐼','👻'];
+let floatEnabled=true,sparkleEnabled=true,heartTrail=false;
+
+// floating emoji
+function spawnFloat(){
+  if(!floatEnabled) return;
+  const el=document.createElement('div');
+  el.className='float';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=(Math.random()*95)+'vw';
+  el.style.fontSize=(18+Math.random()*36)+'px';
+  el.style.animationDuration=(8+Math.random()*10)+'s';
+  floatLayer.appendChild(el);
+  setTimeout(()=>el.remove(),12000);
+}
+setInterval(spawnFloat,800);
+
+// background bubbles
+function spawnBubble(){
+  const b=document.createElement('div');
+  b.className='bubble';
+  b.style.left=Math.random()*100+'vw';
+  const size=20+Math.random()*60;
+  b.style.width=size+'px'; b.style.height=size+'px';
+  floatLayer.appendChild(b);
+  setTimeout(()=>b.remove(),12000);
+}
+setInterval(spawnBubble,1500);
+
+// sparkles
+function spawnSparkle(x,y){
+  if(!sparkleEnabled) return;
+  const s=document.createElement('div');
+  s.className='sparkle';
+  s.style.left=x+'px'; s.style.top=y+'px';
+  s.style.background=Math.random()<0.5?'pink':'lightblue';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),800);
+}
+
+// confetti
+function spawnConfetti(x,y){
+  for(let i=0;i<20;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=x+'px'; c.style.top=y+'px';
+    c.style.background=['pink','skyblue','lavender','peachpuff'][Math.floor(Math.random()*4)];
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1500);
+  }
+}
+
+// heart trail
+document.addEventListener('mousemove',e=>{
+  if(!heartTrail) return;
+  const h=document.createElement('div');
+  h.textContent='💖';
+  h.style.position='fixed';
+  h.style.left=e.pageX+'px'; h.style.top=e.pageY+'px';
+  h.style.pointerEvents='none';
+  h.style.fontSize='20px';
+  h.style.opacity='0.8';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),600);
+});
+
+// papers
+let highestZ=10;
+class Paper{
+  holdingPaper=false;mouseX=0;mouseY=0;currentPaperX=0;currentPaperY=0;targetX=0;targetY=0;rotation=Math.random()*30-15;
+  init(paper){
+    paper.style.setProperty('--rotation',this.rotation+"deg");
+    document.addEventListener('mousemove',e=>{
+      this.mouseX=e.clientX; this.mouseY=e.clientY;
+      if(this.holdingPaper){
+        this.targetX=this.mouseX-this.offsetX;
+        this.targetY=this.mouseY-this.offsetY;
+        spawnSparkle(this.mouseX,this.mouseY);
+      }
+    });
+    paper.addEventListener('mousedown',e=>{
+      this.holdingPaper=true;
+      paper.style.zIndex=highestZ++;
+      this.offsetX=e.clientX-this.currentPaperX;
+      this.offsetY=e.clientY-this.currentPaperY;
+      document.getElementById("rustle").play();
+    });
+    paper.addEventListener('dblclick',e=>{
+      paper.style.zIndex=highestZ++;
+      paper.style.transform+=' rotateY(180deg)';
+      document.getElementById("flipSound").play();
+      spawnConfetti(e.clientX,e.clientY);
+    });
+    window.addEventListener('mouseup',()=>{
+      if(this.holdingPaper){
+        this.holdingPaper=false;
+        paper.animate([{transform:paper.style.transform+" scale(1.05)"},{transform:paper.style.transform}],{duration:200});
+      }
+    });
+    const animate=()=>{
+      this.currentPaperX+=(this.targetX-this.currentPaperX)*0.2;
+      this.currentPaperY+=(this.targetY-this.currentPaperY)*0.2;
+      let tiltX=(this.mouseY-window.innerHeight/2)/80;
+      let tiltY=-(this.mouseX-window.innerWidth/2)/80;
+      if(!this.holdingPaper){tiltX=tiltY=0;}
+      paper.style.transform=`translate(${this.currentPaperX}px,${this.currentPaperY}px) rotate(${this.rotation}deg) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      requestAnimationFrame(animate);
+    };animate();
+  }
+}
+document.querySelectorAll('.paper').forEach(paper=>{new Paper().init(paper);});
+
+// background dblclick bubble burst
+document.body.addEventListener('dblclick',e=>{
+  if(!e.target.classList.contains('paper')){
+    for(let i=0;i<12;i++) spawnBubble();
+  }
+});
+
+// settings
+const settingsBtn=document.getElementById('settingsBtn');
+const settingsPanel=document.getElementById('settingsPanel');
+settingsBtn.onclick=()=>settingsPanel.style.display=settingsPanel.style.display==='block'?'none':'block';
+document.getElementById('toggleMusic').onchange=e=>{const m=document.getElementById('bgm');e.target.checked?m.play():m.pause();}
+document.getElementById('toggleFloat').onchange=e=>floatEnabled=e.target.checked;
+document.getElementById('toggleSparkle').onchange=e=>sparkleEnabled=e.target.checked;
+document.getElementById('toggleHearts').onchange=e=>heartTrail=e.target.checked;
+document.getElementById('toggleTheme').onchange=e=>document.body.classList.toggle("night",e.target.checked);
+</script>
+</body>
+</html>
